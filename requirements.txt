@@ -1,0 +1,5 @@
+# PulseSIEM core engine, REST API, CLI, and unittest suite use Python 3.12+ standard library only.
+# Zero third-party runtime dependencies are required.
+#
+# Optional development / test runner:
+# pytest>=8.0.0

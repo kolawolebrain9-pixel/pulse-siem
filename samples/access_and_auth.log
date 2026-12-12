@@ -1,0 +1,67 @@
+# PulseSIEM Multi-Format Sample Log Fixture (Nginx Combined + OpenSSH + JSON Structured API)
+# Minutes 14:00-14:04 establish normal baseline traffic (~6 req/min, low error rate).
+# Minute 14:05 simulates a coordinated multi-vector intrusion wave + volume/error burst.
+
+10.0.1.15 - alice [12/Dec/2026:14:00:05 +0000] "GET / HTTP/1.1" 200 4120 "-" "Mozilla/5.0 (X11; Linux x86_64)"
+10.0.1.22 - bob [12/Dec/2026:14:00:14 +0000] "GET /api/v1/status HTTP/1.1" 200 128 "-" "curl/8.4.0"
+10.0.1.18 - - [12/Dec/2026:14:00:26 +0000] "GET /docs/getting-started HTTP/1.1" 200 8450 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X)"
+{"timestamp": "2026-12-12T14:00:35Z", "source": "json_api", "ip": "10.0.1.30", "method": "GET", "path": "/api/v1/metrics?window=5m", "status_code": 200, "user_agent": "PulseDashboard/1.2", "user": "carol"}
+{"timestamp": "2026-12-12T14:00:48Z", "source": "json_api", "ip": "10.0.1.15", "method": "POST", "path": "/api/v1/reports", "status_code": 201, "user_agent": "PulseDashboard/1.2", "user": "alice"}
+Dec 12 14:00:55 prod-bastion sshd[10412]: Accepted publickey for ops from 10.0.1.5 port 54120 ssh2
+
+10.0.1.15 - alice [12/Dec/2026:14:01:04 +0000] "GET /dashboard HTTP/1.1" 200 9210 "-" "Mozilla/5.0 (X11; Linux x86_64)"
+10.0.1.22 - bob [12/Dec/2026:14:01:19 +0000] "GET /api/v1/users?role=analyst HTTP/1.1" 200 640 "-" "PulseDashboard/1.2"
+10.0.1.31 - - [12/Dec/2026:14:01:31 +0000] "GET /assets/app.css HTTP/1.1" 200 15200 "-" "Mozilla/5.0 (Windows NT 10.0)"
+{"timestamp": "2026-12-12T14:01:40Z", "source": "json_api", "ip": "10.0.1.30", "method": "GET", "path": "/api/v1/health", "status_code": 200, "user_agent": "kube-probe/1.30", "user": "-"}
+{"timestamp": "2026-12-12T14:01:52Z", "source": "json_api", "ip": "10.0.1.22", "method": "GET", "path": "/api/v1/alerts?limit=20", "status_code": 200, "user_agent": "PulseDashboard/1.2", "user": "bob"}
+10.0.1.18 - - [12/Dec/2026:14:01:58 +0000] "GET /pricing HTTP/1.1" 200 3810 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X)"
+
+10.0.1.15 - alice [12/Dec/2026:14:02:07 +0000] "GET /api/v1/projects HTTP/1.1" 200 1420 "-" "PulseDashboard/1.2"
+10.0.1.31 - - [12/Dec/2026:14:02:16 +0000] "GET /favicon.ico HTTP/1.1" 200 540 "-" "Mozilla/5.0 (Windows NT 10.0)"
+10.0.1.22 - bob [12/Dec/2026:14:02:29 +0000] "GET /api/v1/status HTTP/1.1" 200 128 "-" "curl/8.4.0"
+{"timestamp": "2026-12-12T14:02:39Z", "source": "json_api", "ip": "10.0.1.30", "method": "GET", "path": "/api/v1/metrics?window=15m", "status_code": 200, "user_agent": "PulseDashboard/1.2", "user": "carol"}
+{"timestamp": "2026-12-12T14:02:47Z", "source": "json_api", "ip": "10.0.1.15", "method": "GET", "path": "/api/v1/summary", "status_code": 200, "user_agent": "PulseDashboard/1.2", "user": "alice"}
+10.0.1.18 - - [12/Dec/2026:14:02:54 +0000] "GET /about HTTP/1.1" 200 2950 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X)"
+10.0.1.40 - - [12/Dec/2026:14:02:59 +0000] "GET /blog/security-metrics HTTP/1.1" 200 6120 "-" "Mozilla/5.0 (X11; Ubuntu)"
+
+10.0.1.15 - alice [12/Dec/2026:14:03:08 +0000] "GET /dashboard HTTP/1.1" 200 9210 "-" "Mozilla/5.0 (X11; Linux x86_64)"
+10.0.1.22 - bob [12/Dec/2026:14:03:20 +0000] "GET /api/v1/status HTTP/1.1" 200 128 "-" "curl/8.4.0"
+{"timestamp": "2026-12-12T14:03:32Z", "source": "json_api", "ip": "10.0.1.30", "method": "GET", "path": "/api/v1/health", "status_code": 200, "user_agent": "kube-probe/1.30", "user": "-"}
+10.0.1.40 - - [12/Dec/2026:14:03:45 +0000] "GET /contact HTTP/1.1" 200 2100 "-" "Mozilla/5.0 (X11; Ubuntu)"
+{"timestamp": "2026-12-12T14:03:55Z", "source": "json_api", "ip": "10.0.1.15", "method": "GET", "path": "/api/v1/projects/42", "status_code": 200, "user_agent": "PulseDashboard/1.2", "user": "alice"}
+
+10.0.1.15 - alice [12/Dec/2026:14:04:06 +0000] "GET /api/v1/projects HTTP/1.1" 200 1420 "-" "PulseDashboard/1.2"
+10.0.1.31 - - [12/Dec/2026:14:04:15 +0000] "GET /docs/api HTTP/1.1" 200 7310 "-" "Mozilla/5.0 (Windows NT 10.0)"
+{"timestamp": "2026-12-12T14:04:28Z", "source": "json_api", "ip": "10.0.1.30", "method": "GET", "path": "/api/v1/health", "status_code": 200, "user_agent": "kube-probe/1.30", "user": "-"}
+10.0.1.22 - bob [12/Dec/2026:14:04:39 +0000] "GET /api/v1/status HTTP/1.1" 200 128 "-" "curl/8.4.0"
+10.0.1.40 - - [12/Dec/2026:14:04:49 +0000] "GET /blog/siem-architecture HTTP/1.1" 200 5890 "-" "Mozilla/5.0 (X11; Ubuntu)"
+{"timestamp": "2026-12-12T14:04:56Z", "source": "json_api", "ip": "10.0.1.22", "method": "GET", "path": "/api/v1/alerts?status=OPEN", "status_code": 200, "user_agent": "PulseDashboard/1.2", "user": "bob"}
+
+# --- Minute 14:05: Coordinated Intrusion & Anomaly Burst ---
+203.0.113.77 - - [12/Dec/2026:14:05:02 +0000] "GET /api/v1/users?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1" 500 245 "-" "Mozilla/5.0"
+203.0.113.77 - - [12/Dec/2026:14:05:04 +0000] "GET /api/v1/login?user=admin'%20OR%20'1'='1'-- HTTP/1.1" 401 180 "-" "Mozilla/5.0"
+203.0.113.88 - - [12/Dec/2026:14:05:06 +0000] "GET /search?q=%3Cscript%3Ealert(document.cookie)%3C/script%3E HTTP/1.1" 400 312 "-" "Mozilla/5.0"
+203.0.113.88 - - [12/Dec/2026:14:05:09 +0000] "GET /download?file=../../../../etc/passwd HTTP/1.1" 403 198 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:11 +0000] "GET /.env HTTP/1.1" 404 162 "-" "sqlmap/1.8.2#stable"
+198.51.100.91 - - [12/Dec/2026:14:05:12 +0000] "GET /.git/config HTTP/1.1" 404 162 "-" "Nikto/2.5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:13 +0000] "GET /wp-login.php HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:14 +0000] "GET /wp-admin/install.php HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:15 +0000] "GET /phpmyadmin/index.php HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:16 +0000] "GET /xmlrpc.php HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:17 +0000] "GET /actuator/env HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:18 +0000] "GET /admin/backup.sql HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:19 +0000] "GET /config.bak HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:20 +0000] "GET /server-status HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:21 +0000] "GET /debug/vars HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+198.51.100.91 - - [12/Dec/2026:14:05:22 +0000] "GET /internal/secret HTTP/1.1" 404 162 "-" "Mozilla/5.0"
+Dec 12 14:05:24 prod-bastion sshd[11001]: Invalid user admin from 198.51.100.42 port 49152
+Dec 12 14:05:26 prod-bastion sshd[11002]: Failed password for invalid user admin from 198.51.100.42 port 49154 ssh2
+Dec 12 14:05:28 prod-bastion sshd[11003]: Failed password for root from 198.51.100.42 port 49156 ssh2
+Dec 12 14:05:30 prod-bastion sshd[11004]: Failed password for root from 198.51.100.42 port 49158 ssh2
+Dec 12 14:05:32 prod-bastion sshd[11005]: Failed password for deploy from 198.51.100.42 port 49160 ssh2
+Dec 12 14:05:34 prod-bastion sshd[11006]: Failed password for root from 198.51.100.42 port 49162 ssh2
+{"timestamp": "2026-12-12T14:05:38Z", "source": "json_api", "ip": "203.0.113.99", "method": "GET", "path": "/api/v1/export?payload=a8F9k2Mq7Xz1Pl4Vr6Nw9Ct3By5Hj0De2Su8Wa1Gm4Qv7Kx9Zp3Ln6Rt0Bv5", "status_code": 200, "user_agent": "python-urllib/3.12", "user": "svc-sync"}
+{"timestamp": "2026-12-12T14:05:42Z", "source": "json_api", "ip": "203.0.113.77", "method": "POST", "path": "/api/v1/auth/login", "status_code": 500, "user_agent": "Mozilla/5.0", "user": "-"}
+{"timestamp": "2026-12-12T14:05:45Z", "source": "json_api", "ip": "203.0.113.77", "method": "POST", "path": "/api/v1/auth/login", "status_code": 502, "user_agent": "Mozilla/5.0", "user": "-"}
+{"timestamp": "2026-12-12T14:05:48Z", "source": "json_api", "ip": "203.0.113.77", "method": "POST", "path": "/api/v1/auth/login", "status_code": 503, "user_agent": "Mozilla/5.0", "user": "-"}
+10.0.1.15 - alice [12/Dec/2026:14:05:52 +0000] "GET /api/v1/status HTTP/1.1" 200 128 "-" "PulseDashboard/1.2"

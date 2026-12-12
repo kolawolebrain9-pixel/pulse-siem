@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# SQLite databases & exports
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+exports/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
